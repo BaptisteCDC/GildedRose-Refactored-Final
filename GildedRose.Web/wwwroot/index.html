@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gilded Rose Simulation</title>
+    <style>
+        body { font-family: sans-serif; padding: 2rem; background: #f4f4f9; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        textarea { width: 100%; height: 200px; margin-bottom: 1rem; font-family: monospace; }
+        button { padding: 0.5rem 1rem; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 4px; }
+        pre { background: #eee; padding: 1rem; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gilded Rose Simulation</h1>
+        <p>Enter items in JSON format and number of days:</p>
+        <textarea id="itemsInput">[
+  { "name": "+5 Dexterity Vest", "sellIn": 10, "quality": 20 },
+  { "name": "Aged Brie", "sellIn": 2, "quality": 0 }
+]</textarea>
+        <div>
+            Days: <input type="number" id="daysInput" value="1" style="width: 50px;">
+            <button onclick="simulate()">Simulate</button>
+        </div>
+        <h2>Result</h2>
+        <pre id="result">Simulation results will appear here...</pre>
+    </div>
+
+    <script>
+        async function simulate() {
+            const items = JSON.parse(document.getElementById('itemsInput').value);
+            const days = parseInt(document.getElementById('daysInput').value);
+            
+            const response = await fetch('/api/simulate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items, days })
+            });
+            
+            const result = await response.json();
+            document.getElementById('result').textContent = JSON.stringify(result, null, 2);
+        }
+    </script>
+</body>
+</html>
